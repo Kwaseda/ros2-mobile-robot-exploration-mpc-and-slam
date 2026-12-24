@@ -1,0 +1,9 @@
+# Versions the simulator and the tests were run with. The ROS packages need ROS 2 Jazzy as well.
+do-mpc==5.1.2
+casadi==3.8.2
+numpy==2.3.5
+scipy==1.18.0
+matplotlib==3.11.2
+pillow==12.3.0
+PyYAML==6.0.3
+pytest==9.1.1

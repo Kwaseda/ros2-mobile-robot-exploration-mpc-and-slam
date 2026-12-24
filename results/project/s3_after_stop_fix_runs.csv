@@ -1,0 +1,9 @@
+run,controller_given,min_clearance_m,goal_reached_s,result
+s3_future_stop_1,path,+0.0495,11.48,passed
+s3_future_stop_2,path,+0.0531,11.74,passed
+s3_future_stop_3,path,+0.0491,11.49,passed
+s3_future_stop_4,path,+0.0516,11.52,passed
+s3_now_stop_1,position now,-0.0062,,contact
+s3_now_stop_2,position now,-0.0059,,contact
+s3_now_stop_3,position now,-0.0093,,contact
+s3_now_stop_4,position now,-0.0069,,contact

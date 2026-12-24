@@ -1,0 +1,22 @@
+# ROS 2 build output
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Recordings and generated pictures
+bags/
+*.mcap
+*.db3
+sim/out/
+lab4/ros2_ws/src/r7021e_fast_slam/runs/
+
+.env
+.DS_Store
+desktop.ini

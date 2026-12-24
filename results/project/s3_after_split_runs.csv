@@ -1,0 +1,10 @@
+run,controller_given,min_clearance_m,goal_reached_s,result
+s3_future_split_1,path,+0.0511,11.56,passed
+s3_future_split_2,path,+0.0508,11.51,passed
+s3_future_split_3,path,+0.0516,11.51,passed
+s3_future_split_4,path,+0.0524,11.45,passed
+s3_future_split_5,path,+0.0419,11.46,passed
+s3_future_split_6,path,+0.0521,11.48,passed
+s3_now_split_1,position now,-0.0079,,contact
+s3_now_split_2,position now,-0.0084,,contact
+s3_now_split_3,position now,-0.0078,,contact
