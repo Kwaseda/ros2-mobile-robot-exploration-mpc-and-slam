@@ -325,8 +325,9 @@ class MpcNode(Node):
                     'Raise bound.' % (i, keep_out, self.bound))
             if 2.0 * keep_out > self.reach:
                 self.get_logger().warn(
-                    'obstacle %d needs more detour than %.2f m of horizon reach. '
-                    'Raise n_horizon or t_step.' % (i, self.reach))
+                    'obstacle %d is wider than the %.2f m the horizon reaches, which is normal at '
+                    'n_horizon 20. If the robot gets stuck, look for failed solves first.'
+                    % (i, self.reach))
 
     def horizon_points(self):
         """(x, y) reference for each of the N+1 horizon steps, or None to hold still."""

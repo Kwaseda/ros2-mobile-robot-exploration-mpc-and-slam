@@ -266,11 +266,12 @@ class MpcNode(Node):
                     'Soft constraint will drive it out.' % (i, d, keep_out))
 
             # Going round an obstacle can need up to its keep-out diameter of sideways travel.
-            # If that is more than the horizon reaches, it cannot be planned.
+            # If that is more than the horizon reaches, one plan does not show the whole way round.
+            # The robot can still get past, because it plans again every tick.
             if 2.0 * keep_out > self.reach:
                 self.get_logger().warn(
                     'obstacle %d: going round it can need %.2f m, the horizon reaches %.2f m. '
-                    'If the path must go round it, raise n_horizon or t_step.'
+                    'This is often fine. If the robot gets stuck, look for failed solves first.'
                     % (i, 2.0 * keep_out, self.reach))
 
     def horizon_points(self):
