@@ -624,7 +624,8 @@ def main():
         node.stop()
         node.release()
         # The message is lost if the node closes before the subscribers have it.
-        node.cmd_pub.wait_for_all_acked(Duration(seconds=1.0))
+        if not node.cmd_pub.wait_for_all_acked(Duration(seconds=1.0)):
+            node.get_logger().warn('stop command not confirmed by every subscriber')
         node.destroy_node()
         rclpy.shutdown()
 

@@ -48,6 +48,10 @@ def test_path_through_the_gap_is_collision_free(seed):
     assert all(nav.segment_free(mask, grid, a, b) for a, b in zip(path, path[1:]))
     assert max(y for _, y in path) > 39 * RES - 12 * RES        # it went round by the gap
 
+    lengths = [sum(math.dist(a, b) for a, b in zip(p, p[1:]))
+               for p in (nav.branch(nodes, parent, i) for i in range(len(nodes)))]
+    assert cost == pytest.approx(lengths)                       # also after rewiring
+
 
 def test_no_path_when_the_goal_is_sealed_off():
     _, nodes, _, _ = grow(room(gap=0), (0.4, 0.4))

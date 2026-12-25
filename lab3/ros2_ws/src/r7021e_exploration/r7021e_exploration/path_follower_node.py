@@ -2,6 +2,7 @@
 # path_follower_node.py
 
 import math
+import signal
 
 import numpy as np
 import rclpy
@@ -233,16 +234,21 @@ class PathFollower(Node):
 
 
 def main(args=None):
-    # No rclpy signal handler: it closes the context on Ctrl-C, and then the stop command
-    # below fails. Python's own handler raises KeyboardInterrupt and the context stays open.
+    # Ctrl-C only sets a flag. An exception could land inside the stop command, and
+    # rclpy's own handler closes ROS before the stop command is sent.
+    stopping = []
     rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
+    for s in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(s, lambda *_: stopping.append(True))
     node = PathFollower()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        while rclpy.ok() and not stopping:
+            rclpy.spin_once(node, timeout_sec=0.1)
     finally:
         node.stop()   # turtlebot3_node keeps the last command, so send zero on the way out
+        # The message is lost if the node closes before the subscribers have it.
+        if not node.vel_pub.wait_for_all_acked(Duration(seconds=1.0)):
+            node.get_logger().warn('stop command not confirmed by every subscriber')
         node.destroy_node()
         rclpy.shutdown()
 

@@ -127,7 +127,7 @@ ros2 run r7021e_project mpc_node --ros-args -p scenario:=s3 -p prediction:=futur
 
 Ctrl-C makes the driving nodes of lab 1, lab 2 and the project send a zero command and wait up to 1 s
 for it to arrive before they exit. This was tested in Gazebo, not on the robot. Lab 3's path follower
-also sends a zero, but does not wait for it.
+does the same. That was tested in ROS 2 with a stand-in for the robot, not in Gazebo.
 
 To record a run without windows, source the workspace as above and use
 [run_headless.py](project/analysis/run_headless.py). `three` is the number of discs and 17 is how many
@@ -178,6 +178,8 @@ two simulator runs above still end the way they do here.
   robot, with the failures listed above.
 - At 0.22 m/s the plan reaches 0.44 m ahead. A detour longer than that is out of its sight.
 - In Gazebo some solves take longer than the 0.1 s tick.
+- The lab 3 runs were recorded before a fix in the RRT* planner. Until then, some path costs stayed
+  slightly too high after the tree was rewired. The paths themselves were valid.
 
 ## Credits
 

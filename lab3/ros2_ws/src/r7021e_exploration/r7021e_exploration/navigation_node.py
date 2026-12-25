@@ -86,6 +86,7 @@ def segment_free(mask, grid, a, b):
 def rrt_star(mask, grid, root, prm, rng, enough):
     """Grow an RRT* tree from root over free space. Stop early when enough(nodes) says so."""
     nodes, parent, cost = [root], [-1], [0.0]
+    children = [[]]
     free = np.argwhere(mask)
     
     if len(free) == 0:
@@ -122,10 +123,19 @@ def rrt_star(mask, grid, root, prm, rng, enough):
         parent.append(best)
         cost.append(best_cost)
         k = len(nodes) - 1
+        children.append([])
+        children[best].append(k)
         for j in near:                                   # rewire through the new node
             cj = best_cost + dist[j]
             if cj < cost[j] and segment_free(mask, grid, new, nodes[j]):
-                parent[j], cost[j] = k, cj
+                children[parent[j]].remove(j)
+                children[k].append(j)
+                parent[j] = k
+                saved, todo = cost[j] - cj, [j]
+                while todo:                              # every node behind j gets cheaper too
+                    i = todo.pop()
+                    cost[i] -= saved
+                    todo += children[i]
     return np.array(nodes), parent, cost
 
 

@@ -454,6 +454,9 @@ class MpcNode(Node):
         self.prediction_pub.publish(path)
 
     def stop(self):
+        # The robot is now told to stand still, so that is what delay compensation must assume.
+        self.last_cmd = (0.0, 0.0)
+
         cmd = TwistStamped()
         cmd.header.stamp = self.get_clock().now().to_msg()
         cmd.header.frame_id = 'base_link'
@@ -475,7 +478,8 @@ def main():
     finally:
         node.stop()
         # The message is lost if the node closes before the subscribers have it.
-        node.cmd_pub.wait_for_all_acked(Duration(seconds=1.0))
+        if not node.cmd_pub.wait_for_all_acked(Duration(seconds=1.0)):
+            node.get_logger().warn('stop command not confirmed by every subscriber')
         node.destroy_node()
         rclpy.shutdown()
 
